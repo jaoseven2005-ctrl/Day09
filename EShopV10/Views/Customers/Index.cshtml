@@ -1,0 +1,32 @@
+﻿@model IEnumerable<EShopV10.Models.Customer>
+
+<h2>Danh sách khách hàng</h2>
+
+<form method="get" asp-action="Search">
+    <input type="text" name="keyword" placeholder="Nhập tên cần tìm..." />
+    <button type="submit">Tìm kiếm</button>
+</form>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Địa chỉ</th>
+            <th>Thành phố</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.CustomerId</td>
+                <td>@c.Name</td>
+                <td>@c.Address</td>
+                <td>@c.City</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="GroupByCity">Thống kê theo thành phố</a>

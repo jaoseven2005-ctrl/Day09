@@ -1,0 +1,16 @@
+﻿@model IEnumerable<EShopV10.Models.Customer>
+<h2>Khách hàng tại @ViewBag.City</h2>
+
+<table class="table table-striped">
+    <thead><tr><th>ID</th><th>Tên</th><th>Địa chỉ</th></tr></thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.CustomerId</td>
+                <td>@c.Name</td>
+                <td>@c.Address</td>
+            </tr>
+        }
+    </tbody>
+</table>

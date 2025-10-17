@@ -1,0 +1,19 @@
+﻿@model IEnumerable<dynamic>
+
+<h2>Thống kê số khách hàng theo thành phố</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Thành phố</th><th>Số lượng</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var g in Model)
+        {
+            <tr>
+                <td>@g.City</td>
+                <td>@g.Count</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index">← Quay lại danh sách</a>
